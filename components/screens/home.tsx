@@ -4,6 +4,7 @@ import { GOALS } from "@/content/careers";
 import { COURSES, PARTS, type Part } from "@/content/course";
 import { doneCount, firstName, nextPart } from "@/lib/progress";
 import { useLearner } from "@/lib/store";
+import { SaveCard } from "../account";
 import { Loading, Shell } from "../shell";
 import { Cube, Icon, LinkButton, Panel } from "../ui";
 import { PickTrack, planWeeks } from "./check";
@@ -53,7 +54,7 @@ export function Home() {
             <ol>{planWeeks(l.hours).map((p) => <li key={p.part.id} className="flex gap-4 border-t border-line py-3.5"><span className="w-24 shrink-0 font-semibold text-blue">{p.when}</span><span><strong className="block font-semibold leading-snug">{p.part.title}</strong><span className="text-base text-body">{l.done[p.part.id] ? "Done" : "Find Your Path"}</span></span></li>)}
               <li className="flex gap-4 border-t border-line py-3.5"><span className="w-24 shrink-0 font-semibold text-blue">After that</span><span><strong className="block font-semibold leading-snug">{after.name}</strong><span className="text-base text-body">Opening soon</span></span></li></ol>
           </Panel>
-          <Panel><p className="flex items-center gap-2 font-semibold"><Icon name="check" size={20} weight={3} />Your work is saved on this device</p><p className="mt-1 text-base text-body">Don’t clear your browser data, or you’ll lose it. Accounts are coming.</p></Panel>
+          <SaveCard />
         </div>
       </div>
     </Shell>

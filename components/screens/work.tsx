@@ -4,8 +4,10 @@ import { useState, type ReactNode } from "react";
 import { BOXES, BOX_ORDER, INTERVIEW, LAST_QUESTIONS, PARTS, type PartId } from "@/content/course";
 import { cardNumbers } from "@/lib/feedback";
 import { careerOf, finished, niceDate, trackOf } from "@/lib/progress";
+import { useAccount } from "@/lib/account";
 import { shareCard } from "@/lib/share";
 import { reset, update, useLearner, type Learner } from "@/lib/store";
+import { AccountPanel, SaveCard } from "../account";
 import { InstallButton } from "../pwa";
 import { Loading, Shell } from "../shell";
 import { Button, Cube, Dialog, Field, Icon, IS_PREVIEW, LinkButton, Logo, Panel } from "../ui";
@@ -74,7 +76,7 @@ export function Certificate() {
         {!ok ? <Panel className="flex flex-col items-start gap-4"><p>You’ll get it when you finish all five lessons and both projects. {PARTS.filter((p) => !l.done[p.id]).length} left.</p><LinkButton href="/home">Continue</LinkButton></Panel> : <>
           {!name && <Panel className="mb-5"><Field label="Your full name" hint="Write it the way you want it on the certificate." defaultValue="" autoComplete="name" onBlur={(e) => update({ name: e.target.value })} /></Panel>}
           <div className="rounded-xl border-t-[14px] border-blue bg-soft p-7 md:p-10"><Logo /><p className="mt-9 text-body">Certificate of Completion</p><p className="text-4xl font-semibold tracking-[-0.03em] md:text-5xl">{name || "Your name"}</p><p className="mt-5 max-w-lg text-xl">finished <strong className="font-semibold">Find Your Path</strong> with a page comparing two careers and a skills plan with dates.</p><dl className="mt-7 grid grid-cols-2 gap-4 border-t border-line pt-5"><div><dt className="text-base text-body">Projects</dt><dd className="font-semibold">2 of 2</dd></div><div><dt className="text-base text-body">Date</dt><dd className="font-semibold">{niceDate(PARTS.map((p) => l.done[p.id]!).sort().at(-1)!)}</dd></div></dl><p className="mt-6 text-base text-body">Issued by Cubbes Academy. This is a professional skills certificate, not an academic degree.</p></div>
-          <p className="mt-5 text-body">This copy is saved on this device. A link that employers can check will come with accounts.</p>
+          <p className="mt-5 text-body">Employers can’t check this certificate online yet. We’re working on a link for that.</p><div className="mt-5"><SaveCard guestOnly /></div>
         </>}
       </div>
     </Shell>
@@ -84,6 +86,7 @@ export function Certificate() {
 export function Profile() {
   const { learner: l, ready } = useLearner();
   const [ask, setAsk] = useState(false);
+  const { who } = useAccount();
   if (!ready) return <Shell><Loading /></Shell>;
   const download = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(l, null, 2)], { type: "application/json" })); a.download = "my-academy-work.json"; a.click(); };
   return (
@@ -92,9 +95,10 @@ export function Profile() {
         <Panel><Field label="Your full name" hint="This goes on your certificate." autoComplete="name" value={l.name} onChange={(e) => update({ name: e.target.value })} /></Panel>
         <Panel><dl className="grid gap-4 md:grid-cols-3">{[["Course", l.department], ["Level", l.level], ["Examples from", trackOf(l)?.department]].map(([a, b]) => <div key={a}><dt className="text-base text-body">{a}</dt><dd className="font-semibold">{b ?? "Not chosen"}</dd></div>)}</dl><LinkButton look="line" href="/check" className="mt-5">Change my answers</LinkButton></Panel>
         {!IS_PREVIEW && <Panel className="flex flex-col gap-3"><h2 className="text-2xl">Put it on your phone</h2><InstallButton /></Panel>}
-        <Panel className="flex flex-col items-start gap-3"><h2 className="text-2xl">Your data</h2><p>Your answers stay on this device. We don’t send them anywhere.</p><div className="flex flex-wrap gap-3">{!IS_PREVIEW && <Button look="line" onClick={download}>Download my work</Button>}<Button look="line" onClick={() => setAsk(true)}>Delete my work</Button></div></Panel>
+        <AccountPanel />
+        <Panel className="flex flex-col items-start gap-3"><h2 className="text-2xl">Your data</h2><p>{who ? "We save your answers in your account, so you can open them on any device." : "Your answers stay on this device. We don’t send them anywhere."} <Link href="/privacy" className="font-semibold text-blue underline underline-offset-4">What we keep</Link></p><div className="flex flex-wrap gap-3">{!IS_PREVIEW && <Button look="line" onClick={download}>Download my work</Button>}<Button look="line" onClick={() => setAsk(true)}>Delete my work</Button></div></Panel>
       </div>
-      <Dialog open={ask} onClose={() => setAsk(false)} title="Delete all your work?"><p>Your lessons, projects and certificate will be removed from this device. You can’t undo this.</p><div className="flex flex-wrap gap-3"><Button onClick={() => { reset(); setAsk(false); }}>Delete it all</Button><Button look="line" onClick={() => setAsk(false)}>Keep my work</Button></div></Dialog>
+      <Dialog open={ask} onClose={() => setAsk(false)} title="Delete all your work?"><p>Your lessons, projects and certificate will be removed{who ? ", here and in your account" : " from this device"}. You can’t undo this.</p><div className="flex flex-wrap gap-3"><Button onClick={() => { reset(); setAsk(false); }}>Delete it all</Button><Button look="line" onClick={() => setAsk(false)}>Keep my work</Button></div></Dialog>
     </Shell>
   );
 }

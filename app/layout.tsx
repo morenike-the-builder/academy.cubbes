@@ -5,6 +5,7 @@ import "@fontsource/familjen-grotesk/500.css";
 import "@fontsource/familjen-grotesk/600.css";
 import "@fontsource/familjen-grotesk/700.css";
 import "./globals.css";
+import { ChooseWork } from "@/components/account";
 import { Pwa } from "@/components/pwa";
 
 export const metadata: Metadata = {
@@ -19,7 +20,7 @@ export const viewport: Viewport = { themeColor: "#2463EB", width: "device-width"
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en-NG">
-      <body>{children}<Pwa /></body>
+      <body>{children}<ChooseWork /><Pwa /></body>
     </html>
   );
 }
