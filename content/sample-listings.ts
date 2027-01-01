@@ -1,0 +1,25 @@
+import { addDays, type Listing } from "@/lib/opportunities";
+
+export const TRUSTED_SAMPLE = ["example.org", "example.com"];
+const ALL_LEVELS = ["100 level", "200 level", "300 level", "400 level", "500 level"];
+const STEPS = ["Update your CV", "Write a short message to go with it", "Fill in the form on their page"];
+
+/** Made-up listings for testing. The organisations don't exist. Dates move with today so the list never looks empty. */
+export function sampleListings(today: string): Listing[] {
+  const on = (n: number) => addDays(today, n);
+  const l = (x: Partial<Listing> & Pick<Listing, "id" | "title" | "org" | "kind">): Listing => ({ places: [], about: "", levels: [], departments: [], skills: [], needs: [], steps: STEPS, url: `https://example.org/${x.id}`, status: "checked", checkedAt: today, facts: [], course: "intern", ...x });
+  return [
+    l({ id: "audit-internship", title: "Audit internship", org: "Mango & Reed", kind: "Internships", places: ["Lagos"], time: "June to August", about: "Help an audit team check records and visit clients.", levels: ["300 level", "400 level"], departments: ["Accounting"], skills: ["Excel"], needs: ["A reference letter"], steps: ["Ask a lecturer for a reference letter", ...STEPS], closes: on(12) }),
+    l({ id: "lab-internship", title: "Quality lab internship", org: "Clearwell Drinks", kind: "Internships", places: ["Ibadan"], time: "June to August", about: "Help test samples and keep records.", levels: ["300 level", "400 level"], departments: ["Microbiology"], skills: ["Lab work"], needs: ["A letter from your department"], steps: ["Ask your department for a letter", ...STEPS], closes: on(16) }),
+    l({ id: "newsroom-internship", title: "Newsroom internship", org: "Harbour Radio", kind: "Internships", places: ["Lagos"], time: "June to August", about: "Write short news items and help in the studio.", levels: ["200 level", "300 level", "400 level"], departments: ["Mass Communication"], skills: ["Writing for social media"], needs: ["Two samples of your writing"], steps: ["Choose two samples of your writing", ...STEPS], closes: on(19) }),
+    l({ id: "undergraduate-scholarship", title: "Undergraduate scholarship", org: "Lanternfish Foundation", kind: "Scholarships", about: "Helps with school fees for one session.", levels: ["200 level", "300 level", "400 level"], needs: ["Your latest result"], steps: ["Get your latest result from your department", "Write why you’re applying", "Fill in the form on their page"], closes: on(28), course: "speak" }),
+    l({ id: "weekend-trainee", title: "Part-time trainee", org: "Tall Palm Foods", kind: "Internships", places: ["Ibadan"], time: "Weekends", about: "Help in the office at weekends.", levels: undefined, skills: ["Excel"], closes: on(35), status: "found", checkedAt: undefined }),
+    l({ id: "young-leaders", title: "Young leaders fellowship", org: "Riverbend Institute", kind: "Fellowships", places: ["Online"], time: "Weekends", about: "Six months of online classes and a community project.", skills: ["Organising events", "Public speaking"], ownRule: "for people aged 18 to 28.", closes: on(51), course: "speak" }),
+    l({ id: "writing-grant", title: "Student writing grant", org: "Bluebird Press", kind: "Scholarships", places: ["Online"], about: "Supports students who want to publish an essay.", levels: ALL_LEVELS, skills: ["Writing reports"], status: "found", checkedAt: undefined, course: "speak" }),
+    l({ id: "graduate-analyst", title: "Graduate analyst", org: "Copperline Capital", kind: "First jobs", places: ["Lagos"], about: "A first job for graduates.", levels: ["Graduate or NYSC"], closes: on(20) }),
+    l({ id: "site-internship", title: "Site internship", org: "Stonebridge Works", kind: "Internships", places: ["Abuja"], about: "Help on a building site.", departments: ["Engineering"], closes: on(22) }),
+    l({ id: "essay-prize", title: "Campus essay prize", org: "Bluebird Press", kind: "Scholarships", about: "A prize for short essays.", closes: on(-3) }),
+    l({ id: "media-fellowship", title: "Community media fellowship", org: "Open Shutter", kind: "Fellowships", places: ["Online"], about: "Learn to tell stories from your community.", closes: on(40), status: "waiting", checkedAt: undefined, course: "speak", facts: [{ name: "Who can apply", value: "Students and graduates, any course", quote: "Open to all students and recent graduates" }, { name: "Closes", value: on(40), quote: `Deadline: ${on(40)}` }, { name: "Cost", value: "Free", quote: "There is no fee at any stage" }] }),
+    l({ id: "graduate-trainee", title: "Graduate trainee programme", org: "Copper Kettle Ltd", kind: "First jobs", about: "A training programme for graduates.", levels: ["Graduate or NYSC"], closes: on(29), status: "hidden", checkedAt: undefined, hiddenWhy: "The page seems to ask people to pay.", facts: [{ name: "Who can apply", value: "Graduates, any course", quote: "Open to all graduates" }, { name: "Closes", value: on(29), quote: `Closing date: ${on(29)}` }, { name: "Cost", value: "Changed today", quote: "Pay a processing fee of ₦5,000 to confirm your place" }] }),
+  ];
+}

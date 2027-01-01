@@ -4,14 +4,17 @@ import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 import { useLearner } from "@/lib/store";
 import { useAccount } from "@/lib/account";
+import { OPPORTUNITIES } from "@/lib/listings";
 import { ACCOUNTS } from "@/lib/supabase";
 import { Icon, Logo, cx, type IconName } from "./ui";
 
 const TABS: { href: string; name: string; icon: IconName }[] = [
   { href: "/home", name: "Home", icon: "home" },
   { href: "/courses", name: "Courses", icon: "courses" },
+  ...(OPPORTUNITIES ? [{ href: "/opportunities", name: "Opportunities", icon: "opp" as const }] : []),
   { href: "/work", name: "My work", icon: "work" },
-  { href: "/profile", name: "Profile", icon: "me" },
+  // The picture at the top also opens the profile, so the phone menu has room for four.
+  ...(OPPORTUNITIES ? [] : [{ href: "/profile", name: "Profile", icon: "me" as const }]),
 ];
 
 /** Header and menu for the signed-in style pages. */
@@ -26,7 +29,7 @@ export function Shell({ children }: { children: ReactNode }) {
         <div className="wrap flex items-center gap-8 py-2.5">
           <Link href="/" aria-label="Cubbes Academy, front page" className="flex min-h-11 items-center"><Logo h={24} /></Link>
           <nav aria-label="Main" className="hidden gap-1 md:flex">
-            {TABS.slice(0, 3).map((t) => (
+            {TABS.filter((t) => t.href !== "/profile").map((t) => (
               <Link key={t.href} href={t.href} aria-current={on(t.href) ? "page" : undefined} className={cx("flex min-h-11 items-center rounded-[10px] px-3.5 font-semibold", on(t.href) ? "bg-tint text-ink" : "hover:bg-soft")}>{t.name}</Link>
             ))}
           </nav>

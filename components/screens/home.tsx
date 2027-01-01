@@ -4,6 +4,7 @@ import { GOALS } from "@/content/careers";
 import { COURSES, PARTS, type Part } from "@/content/course";
 import { doneCount, firstName, nextPart } from "@/lib/progress";
 import { useLearner } from "@/lib/store";
+import { DeadlineCard } from "./opportunities";
 import { SaveCard } from "../account";
 import { Loading, Shell } from "../shell";
 import { Cube, Icon, LinkButton, Panel } from "../ui";
@@ -46,6 +47,7 @@ export function Home() {
           ) : (
             <Panel className="flex flex-col items-start gap-4"><h2 className="text-3xl">You finished Find Your Path</h2><p>Your skills plan, career card and certificate are ready.</p><div className="flex flex-wrap gap-3"><LinkButton href="/certificate">See my certificate</LinkButton><LinkButton look="line" href="/work">Open My work</LinkButton></div></Panel>
           )}
+          <DeadlineCard />
           <Panel><h2 className="mb-3 text-2xl">{next ? "This week" : "Your course"}</h2><ul>{PARTS.filter((p) => !next || p.week === week).map((p) => <PartRow key={p.id} p={p} done={!!l.done[p.id]} now={p.id === next?.id} />)}</ul></Panel>
         </div>
         <div className="flex flex-col gap-5">

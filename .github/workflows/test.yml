@@ -7,6 +7,7 @@ jobs:
       # A stand-in that runs on the test machine. Not a real project.
       NEXT_PUBLIC_SUPABASE_URL: http://localhost:3199
       NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: test
+      NEXT_PUBLIC_OPPORTUNITIES: sample
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

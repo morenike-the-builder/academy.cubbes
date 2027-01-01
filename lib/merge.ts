@@ -5,7 +5,7 @@ const FIELDS = (Object.keys(EMPTY) as Field[]).filter((k) => k !== "version" && 
 const isSet = (l: Learner, k: Field) => JSON.stringify(l[k]) !== JSON.stringify(EMPTY[k]);
 
 /** True when there is something a person would be sad to lose. */
-export const hasWork = (l: Learner) => l.checked || l.picks.length > 0 || l.myTasks.length > 0 || Object.keys(l.done).length > 0;
+export const hasWork = (l: Learner) => l.checked || l.picks.length > 0 || l.myTasks.length > 0 || Object.keys(l.done).length > 0 || l.about.ready || Object.keys(l.saved).length > 0;
 
 /** Turns whatever was stored into a complete learner. Returns null if it isn't one. */
 export function asLearner(x: unknown): Learner | null {

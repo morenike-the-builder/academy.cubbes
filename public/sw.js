@@ -1,5 +1,5 @@
 // Offline support: pages are fetched fresh when there is data, and from the phone when there isn't.
-const CACHE = "academy-v2";
+const CACHE = "academy-v3";
 const PAGES = ["/", "/home", "/check", "/courses", "/courses/find-your-path", "/work", "/profile", "/certificate", "/privacy", "/learn/1", "/learn/2", "/learn/3", "/learn/4", "/learn/5", "/project/1", "/project/2"];
 
 // Save each page together with the scripts, styles and fonts it needs.
