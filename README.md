@@ -9,7 +9,7 @@ npm install
 npm run dev        # http://localhost:3000
 ```
 
-Node 20.9 or later. There are no keys or environment variables to set.
+Node 20.9 or later. The app runs without any keys, but accounts stay hidden until you add them (see below).
 
 | Command | What it does |
 |---|---|
@@ -27,15 +27,32 @@ Node 20.9 or later. There are no keys or environment variables to set.
 
 **To add a department:** add an entry to `TRACKS` in `content/tracks.ts`, its id to `TrackId` in `content/types.ts`, and 12 tasks for each of its careers to `CAREER_TASKS`. `npm test` tells you what is missing.
 
+## Turn on accounts
+
+Students can learn without an account. With one, their work opens on any device. Accounts use [Supabase](https://supabase.com).
+
+1. **Create a project** in Supabase.
+2. **Set up the database.** Open the SQL editor, paste `supabase/migrations/20270101000000_learners.sql` and run it once.
+3. **Connect an email service** under Authentication, SMTP settings. Supabase's own email only reaches your team, so students won't get their codes without this step.
+4. **Change two email templates** under Authentication. Paste `supabase/email/confirm-signup.html` into Confirm signup and `supabase/email/reset-password.html` into Reset password. The app asks for a code, and the standard templates send a link.
+5. **Set the minimum password length to 8**, and keep "Confirm email" on.
+6. **Set the site address** under Authentication, URL configuration: your live address, and `https://YOUR-ADDRESS/home` as a redirect address.
+7. **Add the keys in Vercel** under Settings, Environment Variables: `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`. Then deploy again. Use the publishable key, never a secret one.
+
+**Continue with Google (optional):** turn on Google in Supabase, then set `NEXT_PUBLIC_GOOGLE_SIGN_IN` to `on` in Vercel and deploy again.
+
+How it works: the browser talks to Supabase directly, and the rules in the migration let each person reach only their own row. `lib/account.ts` handles signing in and saving, and `lib/merge.ts` joins work from two devices. `supabase/reports.sql` has ready-made questions, such as how many people finish each part.
+
+The tests run our real migration in a local Postgres. Sign-in is a simplified stand-in (`tests/mock`), so try it once against a real project before launch. For `npm run test:e2e`, build with `NEXT_PUBLIC_SUPABASE_URL=http://localhost:3199` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=test`.
+
 ## What isn't built yet
 
-- **Accounts.** Work is saved in the browser on one device. To move it to a server, replace the reading and saving in `lib/store.ts`.
 - **Cubbes AI.** Feedback follows written rules. It finds what is missing, but it can't judge quality. To connect Cubbes AI, call it from a server route and keep `lib/feedback.ts` as the fallback when there is no data.
-- **Certificates that employers can check.** These need accounts.
-- **Counting votes** for the next courses.
+- **Certificates that employers can check.** The certificate shows what the learner's own browser saved, so a checkable link needs a check on the server first.
 - **Get and Keep Your First Client, Get Your First Internship and Say It Clearly.** Their pages say "Opening soon".
 
 ## Before launch
 
+- Cubbes must review `/privacy`. It was written with AI and hasn't been checked by a lawyer. It also needs a contact address.
 - People who work in each job must check the tasks and answers. They were written with AI.
 - Replace the photos in `public/photos` with the full-size originals from Pexels.

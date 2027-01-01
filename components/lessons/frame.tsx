@@ -7,6 +7,7 @@ import type { Track } from "@/content/types";
 import { missingFor, nextPart, trackOf } from "@/lib/progress";
 import { finish, update, useLearner, type Learner } from "@/lib/store";
 import { PickTrack } from "../screens/check";
+import { SaveCard } from "../account";
 import { Loading, Shell } from "../shell";
 import { Button, Dialog, HelpList, Icon, LinkButton, Panel, cx } from "../ui";
 
@@ -46,6 +47,7 @@ export function Frame({ id, steps, done }: Props) {
           {next ? <LinkButton href={next.href}>Next: {next.title}</LinkButton> : <LinkButton href="/certificate">See my certificate</LinkButton>}
           <LinkButton look="line" href="/home">Go home</LinkButton>
         </div>
+        <SaveCard guestOnly />
       </main></div>
     );
   }

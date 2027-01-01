@@ -6,9 +6,10 @@ import { Course, Courses } from "@/components/screens/courses";
 import { Home } from "@/components/screens/home";
 import { Landing } from "@/components/screens/landing";
 import { Certificate, Profile, Work } from "@/components/screens/work";
+import { Privacy } from "@/components/screens/privacy";
 import { usePathname } from "./shims";
 
-const SCREENS: Record<string, () => React.ReactNode> = { "/": Landing, "/check": Check, "/result": Result, "/home": Home, "/courses": Courses, "/work": Work, "/certificate": Certificate, "/profile": Profile };
+const SCREENS: Record<string, () => React.ReactNode> = { "/": Landing, "/check": Check, "/result": Result, "/home": Home, "/courses": Courses, "/work": Work, "/certificate": Certificate, "/profile": Profile, "/privacy": Privacy };
 function App() {
   const p = usePathname();
   useEffect(() => { window.scrollTo(0, 0); }, [p]);

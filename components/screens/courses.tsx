@@ -2,6 +2,8 @@
 import Link from "next/link";
 import { COURSES, PARTS, type CourseId } from "@/content/course";
 import { nextPart } from "@/lib/progress";
+import { useAccount } from "@/lib/account";
+import { ACCOUNTS } from "@/lib/supabase";
 import { update, useLearner } from "@/lib/store";
 import { Shell } from "../shell";
 import { Chip, Icon, LinkButton, Photo, Button } from "../ui";
@@ -12,12 +14,13 @@ const vote = (name: string) => update((l) => ({ votes: l.votes.includes(name) ? 
 
 export function Courses() {
   const { learner: l } = useLearner();
+  const { who } = useAccount();
   return (
     <Shell>
       <div className="wrap pt-10"><h1 className="hero !text-[clamp(3.4rem,9vw,7rem)]">Courses</h1><p className="mb-10 mt-5 max-w-2xl text-2xl leading-snug">Four courses, all free. Each one has a real project every week.</p><CourseRows /></div>
       <section className="wrap pt-20"><h2 className="text-[2.6rem] leading-none md:text-6xl">What should we teach next?</h2><p className="mb-7 mt-4 text-xl">Tap the ones you want.</p>
         <div className="flex flex-wrap gap-3">{NEXT.map((n) => <Chip key={n} on={l.votes.includes(n)} onClick={() => vote(n)}>{n}</Chip>)}</div>
-        <p aria-live="polite" className="mt-5 min-h-7 font-semibold">{NEXT.some((n) => l.votes.includes(n)) && "Saved on this device. We’ll count votes once accounts open."}</p>
+        <p aria-live="polite" className="mt-5 min-h-7 font-semibold">{NEXT.some((n) => l.votes.includes(n)) && (ACCOUNTS ? (who ? "Your votes are in. The most wanted course opens first." : "Create an account so we can count your votes.") : "Saved on this device.")}</p>
       </section>
     </Shell>
   );

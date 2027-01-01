@@ -33,15 +33,20 @@ export type Learner = {
   compare: { ticks: boolean[]; a: string; aSource: string; b: string; bSource: string; first: string; why: string };
   plan: { skills: Partial<Record<Box, SkillPick>>; answers: string[] };
   votes: string[];
+  /** When each field last changed, so work from two devices can be joined. */
+  at: Record<string, number>;
+  /** When the learner last deleted everything. Older work is ignored. */
+  resetAt: number;
 };
 
-export const EMPTY: Learner = {
-  version: 1, name: "", answers: [], hours: 1, checked: false, done: {}, step: {}, picks: [], because: {}, myTasks: [], aiWrong: [],
+// Every field is listed, even the empty ones, because joining work from two devices goes through this list.
+export const EMPTY: { [K in keyof Required<Learner>]: Learner[K] } = {
+  version: 1, name: "", department: undefined, level: undefined, track: undefined, goal: undefined, aiMissing: undefined, quick: undefined, career: undefined, answers: [], hours: 1, checked: false, done: {}, step: {}, picks: [], because: {}, myTasks: [], aiWrong: [],
   sort: {}, lists: {}, interview: { notes: [], waiting: false, changed: "" }, day: { answers: {}, message: "", shown: false, reflect: [] },
-  compare: { ticks: [], a: "", aSource: "", b: "", bSource: "", first: "", why: "" }, plan: { skills: {}, answers: [] }, votes: [],
+  compare: { ticks: [], a: "", aSource: "", b: "", bSource: "", first: "", why: "" }, plan: { skills: {}, answers: [] }, votes: [], at: {}, resetAt: 0,
 };
 
-const KEY = "cubbes-academy";
+export const KEY = "cubbes-academy";
 const listeners = new Set<() => void>();
 let current: Learner = EMPTY;
 let loaded = false;
@@ -79,9 +84,8 @@ function subscribe(listener: () => void) {
   };
 }
 
-export function update(change: Partial<Learner> | ((l: Learner) => Partial<Learner>)) {
-  const before = snapshot();
-  current = { ...before, ...(typeof change === "function" ? change(before) : change) };
+function write(next: Learner) {
+  current = next;
   try {
     window.localStorage.setItem(KEY, JSON.stringify(current));
     saveFailed = false;
@@ -90,7 +94,32 @@ export function update(change: Partial<Learner> | ((l: Learner) => Partial<Learn
   }
   emit();
 }
+const changed = new Set<() => void>();
+/** Runs after the learner changes something here, but not when work arrives from their account. */
+export function onChange(f: () => void) {
+  changed.add(f);
+  return () => void changed.delete(f);
+}
+
+export function update(change: Partial<Learner> | ((l: Learner) => Partial<Learner>)) {
+  const before = snapshot();
+  const part = typeof change === "function" ? change(before) : change;
+  const now = Math.max(Date.now(), before.resetAt + 1, ...Object.values(before.at));
+  const at = { ...before.at };
+  for (const k of Object.keys(part)) at[k] = now;
+  write({ ...before, ...part, at });
+  changed.forEach((f) => f());
+}
+export const getLearner = snapshot;
+/** Puts work from an account on this device. */
+export const replaceLearner = (next: Learner) => write(next);
+/** Deletes the work itself, on every device that uses this account. */
 export function reset() {
+  write({ ...EMPTY, resetAt: Math.max(Date.now(), ...Object.values(snapshot().at)) });
+  changed.forEach((f) => f());
+}
+/** Clears this device only. The account keeps its copy. */
+export function clearDevice() {
   current = EMPTY;
   try {
     window.localStorage.removeItem(KEY);

@@ -5,11 +5,12 @@ import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs"
 const out = "dist-preview";
 rmSync(out, { recursive: true, force: true });
 mkdirSync(`${out}/fonts`, { recursive: true });
+const empty = new URL("../preview/empty.ts", import.meta.url).pathname;
 const shim = new URL("../preview/shims.tsx", import.meta.url).pathname;
 await build({
   entryPoints: ["preview/main.tsx"], bundle: true, minify: true, outfile: `${out}/app.js`, jsx: "automatic", target: "es2022",
-  define: { "process.env.NODE_ENV": '"production"', "process.env.NEXT_PUBLIC_ASSET_BASE": '"."' }, tsconfig: "tsconfig.json",
-  plugins: [{ name: "next-stand-ins", setup: (b) => b.onResolve({ filter: /^next\/(link|navigation)$/ }, () => ({ path: shim })) }],
+  define: { "process.env.NODE_ENV": '"production"', "process.env.NEXT_PUBLIC_ASSET_BASE": '"."', "process.env.NEXT_PUBLIC_SUPABASE_URL": '""', "process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY": '""', "process.env.NEXT_PUBLIC_GOOGLE_SIGN_IN": '""' }, tsconfig: "tsconfig.json",
+  plugins: [{ name: "next-stand-ins", setup: (b) => { b.onResolve({ filter: /^next\/(link|navigation)$/ }, () => ({ path: shim })); b.onResolve({ filter: /^@supabase\// }, () => ({ path: empty })); } }],
 });
 execFileSync("npx", ["@tailwindcss/cli", "-i", "app/globals.css", "-o", `${out}/tw.css`, "--minify"], { stdio: "inherit" });
 let css = "";

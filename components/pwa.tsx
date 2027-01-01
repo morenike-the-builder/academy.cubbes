@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import { startAccounts } from "@/lib/account";
 import { Button } from "./ui";
 
 type InstallEvent = Event & { prompt: () => Promise<void>; userChoice: Promise<{ outcome: string }> };
@@ -9,6 +10,7 @@ const CHANGED = "academy-install";
 /** Registers the offline worker and keeps the browser's install prompt for later. */
 export function Pwa() {
   useEffect(() => {
+    startAccounts();
     const keep = (e: Event) => { e.preventDefault(); waiting = e as InstallEvent; window.dispatchEvent(new Event(CHANGED)); };
     window.addEventListener("beforeinstallprompt", keep);
     if (process.env.NODE_ENV === "production" && "serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(() => {});

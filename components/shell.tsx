@@ -3,6 +3,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 import { useLearner } from "@/lib/store";
+import { useAccount } from "@/lib/account";
+import { ACCOUNTS } from "@/lib/supabase";
 import { Icon, Logo, cx, type IconName } from "./ui";
 
 const TABS: { href: string; name: string; icon: IconName }[] = [
@@ -46,15 +48,17 @@ export function Shell({ children }: { children: ReactNode }) {
 
 export function PublicHeader() {
   const { learner, ready } = useLearner();
+  const { who } = useAccount();
   return (
     <header className="border-b border-line">
-      <div className="wrap flex items-center gap-8 py-3.5">
+      <div className="wrap flex items-center gap-4 py-3.5 md:gap-8">
         <Link href="/" aria-label="Cubbes Academy, front page" className="flex min-h-11 items-center"><Logo /></Link>
         <nav aria-label="Main" className="hidden gap-7 font-medium md:flex">
           <Link href="/courses" className="flex min-h-11 items-center hover:text-blue">Courses</Link>
           <Link href="/check" className="flex min-h-11 items-center hover:text-blue">Career Check</Link>
         </nav>
-        <Link href={ready && learner.checked ? "/home" : "/check"} className="ml-auto flex min-h-11 items-center rounded-[10px] border-2 border-ink px-4 font-semibold hover:bg-soft">{ready && learner.checked ? "My lessons" : "Start"}</Link>
+        {ACCOUNTS && !who ? <Link href="/signin" className="ml-auto flex min-h-11 items-center px-1 font-semibold hover:text-blue">Sign in</Link> : <span className="ml-auto" />}
+        <Link href={ready && learner.checked ? "/home" : "/check"} className="flex min-h-11 items-center rounded-[10px] border-2 border-ink px-4 font-semibold hover:bg-soft">{ready && learner.checked ? "My lessons" : "Start"}</Link>
       </div>
     </header>
   );

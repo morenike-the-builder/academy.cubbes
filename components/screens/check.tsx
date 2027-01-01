@@ -7,6 +7,7 @@ import { COURSES, PARTS } from "@/content/course";
 import { TRACK_LIST, trackFor } from "@/content/tracks";
 import { shareCard } from "@/lib/share";
 import { update, useLearner } from "@/lib/store";
+import { SaveCard } from "../account";
 import { Loading } from "../shell";
 import { Button, Chip, Choice, Cube, IS_PREVIEW, Icon, Logo, Panel, cx } from "../ui";
 
@@ -114,6 +115,7 @@ export function Result() {
             <div className="flex flex-col gap-5 rounded-xl bg-blue p-6 text-white"><Logo white h={24} /><p className="text-2xl font-semibold leading-tight">{line}</p><ul className="flex flex-col gap-2.5">{cars.map((c) => <li key={c.name} className="flex items-center gap-3 font-semibold"><Cube color="teal" size={22} />{c.name}</li>)}</ul><p className="border-t border-tint pt-4 text-base">What could you do with your course? Find out free on Cubbes Academy.</p></div>
             {IS_PREVIEW ? <p>Take a screenshot to share this card.</p> : <Button look="line" full onClick={async () => { const r = await shareCard({ title: line, lines: cars.map((c) => c.name), foot: "What could you do with your course? Find out free on Cubbes Academy.", file: "my-careers.png" }).catch(() => "error"); setMsg(r === "saved" ? "Saved to your device as a picture." : r === "error" ? "That didn’t work. Take a screenshot instead." : ""); }}><Icon name="share" />Share my card</Button>}
             <p aria-live="polite" className="min-h-6 text-base">{msg}</p>
+            <SaveCard guestOnly />
           </section>
         </div>
       </main>

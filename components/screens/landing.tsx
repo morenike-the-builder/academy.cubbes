@@ -83,7 +83,7 @@ export function Landing() {
         </section>
       </main>
       <footer className="bg-ink py-14 text-white">
-        <div className="wrap flex flex-col gap-6"><Logo white /><p className="max-w-xl text-line">Free courses for university students and recent graduates. Certificates are professional skills certificates, not academic degrees.</p></div>
+        <div className="wrap flex flex-col gap-6"><Logo white /><p className="max-w-xl text-line">Free courses for university students and recent graduates. Certificates are professional skills certificates, not academic degrees.</p><Link href="/privacy" className="flex min-h-11 items-center self-start underline underline-offset-4">What we keep about you</Link></div>
       </footer>
     </>
   );
