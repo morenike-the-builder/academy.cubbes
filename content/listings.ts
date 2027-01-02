@@ -2,14 +2,16 @@ import type { Listing } from "@/lib/opportunities";
 
 /**
  * Real opportunities. AI read each organisation's own page on 2 January 2027 and wrote these.
- * Nobody at Cubbes has checked them yet, so every one says "Found by AI".
+ * They say "Found by AI" until a person at Cubbes has opened the official page.
  *
- * When a person has opened the official page and confirmed it, change status to "checked" and add checkedAt: "2027-01-05".
+ * When a person has opened the official page and confirmed it, change found({ to checked("2027-01-05", { with the day they checked.
  * Listings disappear by themselves after they close. Quotes are the page's own words.
  */
 const UNDERGRADS = ["100 level", "200 level", "300 level", "400 level", "500 level"];
 const GRADS = ["Graduate or NYSC"];
 const found = (l: Omit<Listing, "status">): Listing => ({ ...l, status: "found" });
+/** A person opened the official page on this day, and confirmed the deadline, the rules and that it's free. */
+const checked = (checkedAt: string, l: Omit<Listing, "status">): Listing => ({ ...l, status: "checked", checkedAt });
 
 export const LISTINGS: Listing[] = [
   found({
@@ -22,7 +24,7 @@ export const LISTINGS: Listing[] = [
     url: "https://renaissanceafricacom.careers.flair.hr/positions/a2dTY000009LXevYAG", closes: "2027-01-17", course: "intern",
     facts: [{ name: "Closes", value: "2027-01-17", quote: "Application Closing Date: 17th January 2027" }, { name: "Cost", value: "Free", quote: "Renaissance does not charge applicants at any stage" }],
   }),
-  found({
+  checked("2027-01-02", {
     id: "femi-bewaji-scholarship", title: "Undergraduate scholarship", org: "Femi Bewaji Foundation", kind: "Scholarships", places: [],
     about: "Pays tuition and compulsory fees, up to ₦350,000 a year for two sessions. They’ll choose 12 students. It doesn’t cover accommodation, books or food.",
     who: "Students at public universities, from 200 level up, with a CGPA of at least 3.0 out of 4.0 (or equal) and a family income under ₦3 million a year.",
@@ -85,12 +87,12 @@ export const LISTINGS: Listing[] = [
     ownRule: "only for Nigerians with a Second Class Upper or better who have completed NYSC.", url: "https://csr-ngscholarship.totalenergies.com/scholarships/tis", closes: "2027-01-31", course: "speak",
     facts: [{ name: "Closes", value: "2027-01-31", quote: "Closes: 31 January 2027" }, { name: "Cost", value: "Free", quote: "Scholarship applications are completely free." }],
   }),
-  found({
+  checked("2027-01-02", {
     id: "icsi-youth-fellowship-2027", title: "ICSI Youth Fellowship", org: "Lagos Business School", kind: "Fellowships", places: ["Lagos", "Online"],
     about: "Training and mentoring for young people who want to make Nigeria’s justice system fairer. At least one project gets ₦1 million.",
     who: "Young Nigerians who have already worked on justice, legal aid or human rights for at least two years.",
     skills: ["Writing reports"], needs: ["Four short essays, your CV and a valid ID"], steps: ["Write your four essays", "Update your CV", "Fill in the form on their page"],
     ownRule: "only for people aged 18 to 35 with at least two years of work on justice or human rights in Nigeria.", url: "https://icsi.lbs.edu.ng/2027-icsi-youth-fellowship/", closes: "2027-01-08", course: "speak",
-    facts: [{ name: "Closes", value: "2027-01-08", quote: "Applications close on Friday, 8 January 2027" }, { name: "Cost", value: "We couldn’t confirm this", quote: "" }],
+    facts: [{ name: "Closes", value: "2027-01-08", quote: "Applications close on Friday, 8 January 2027" }, { name: "Cost", value: "Free. Our team confirmed this", quote: "" }],
   }),
 ];
