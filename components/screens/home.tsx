@@ -6,6 +6,7 @@ import { doneCount, firstName, nextPart, started } from "@/lib/progress";
 import { useLearner } from "@/lib/store";
 import { FollowUps } from "../lessons/internship";
 import { DeadlineCard } from "./opportunities";
+import { Scene } from "../hustle-scene";
 import { SaveCard } from "../account";
 import { Loading, Shell } from "../shell";
 import { Cube, Icon, LinkButton, Panel } from "../ui";
@@ -60,6 +61,7 @@ export function Home() {
             <Panel className="flex flex-col items-start gap-4"><h2 className="text-3xl">You finished Find Your Path</h2><p>Your skills plan, career card and certificate are ready.</p><div className="flex flex-wrap gap-3"><LinkButton href="/certificate">See my certificate</LinkButton><LinkButton look="line" href="/work">Open My work</LinkButton></div></Panel>
           )}
           {!internOnly && <><FollowUps /><InternCard /></>}
+          <section className="grid overflow-hidden rounded-xl bg-ink text-white md:grid-cols-2"><Scene mood="sunset" who="amaka" /><div className="flex flex-col items-start justify-center gap-3 p-5 md:p-6"><h2 className="text-3xl">₦20,000 Hustle</h2><p>Sell zobo on campus. One problem a day. How much can you make?</p><LinkButton look="white" href="/hustle">Play</LinkButton></div></section>
           <DeadlineCard />
           {!internOnly && <Panel><h2 className="mb-3 text-2xl">{next ? "This week" : "Your course"}</h2><ul>{PARTS.filter((p) => !next || p.week === week).map((p) => <PartRow key={p.id} p={p} done={!!l.done[p.id]} now={p.id === next?.id} />)}</ul></Panel>}
         </div>
