@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   description: "Free courses for Nigerian students and recent graduates. Pick a skill and make something real.",
   applicationName: "Cubbes Academy",
   appleWebApp: { capable: true, title: "Academy", statusBarStyle: "default" },
-  icons: { icon: "/icons/icon-192.png", apple: "/icons/apple.png" },
+  icons: { icon: [{ url: "/favicon.ico", sizes: "48x48" }, { url: "/icons/icon-192.png", type: "image/png", sizes: "192x192" }], apple: "/icons/apple.png" },
 };
 export const viewport: Viewport = { themeColor: "#2463EB", width: "device-width", initialScale: 1, viewportFit: "cover" };
 

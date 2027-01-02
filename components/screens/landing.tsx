@@ -2,31 +2,11 @@
 import Link from "next/link";
 import { useState } from "react";
 import { CAREERS } from "@/content/careers";
-import { COURSES } from "@/content/course";
 import { useLearner } from "@/lib/store";
 import { PublicHeader } from "../shell";
 import { LinkButton, Logo, Photo } from "../ui";
+import { CourseGrid } from "../course-grid";
 import { OpenNow } from "./opportunities";
-
-export function CourseRows() {
-  return (
-    <ul className="border-b-2 border-ink">
-      {COURSES.map((c) => (
-        <li key={c.id} className="border-t-2 border-ink">
-          <Link href={`/courses/${c.slug}`} className="grid items-center gap-x-10 gap-y-4 py-8 hover:text-blue md:grid-cols-[1.15fr_1fr_11rem]">
-            <h3 className="text-[2rem] leading-[1.05] md:text-[2.6rem]">{c.name}</h3>
-            <span className="flex flex-col gap-2 text-ink">
-              <span>{c.text}</span>
-              <span className="text-body">You’ll make: {c.make[0].toLowerCase() + c.make.slice(1)}.</span>
-              <span className="font-semibold text-blue">{c.open ? "Free. Open now." : "Free. Opening soon."}</span>
-            </span>
-            <Photo name={c.photo} alt="" className="hidden h-36 md:block" />
-          </Link>
-        </li>
-      ))}
-    </ul>
-  );
-}
 
 const WEEK = [["Tuesday", "Lesson", "15 min"], ["Thursday", "Lesson", "15 min"], ["Friday", "Lesson", "15 min"], ["Saturday", "Project", "1 hr 15 min"]];
 
@@ -73,7 +53,7 @@ export function Landing() {
 
         <section className="wrap py-16 md:py-28">
           <h2 className="mb-12 max-w-4xl text-[2.9rem] leading-none md:text-[4.75rem]">You finish each course with something to show.</h2>
-          <CourseRows />
+          <CourseGrid />
         </section>
 
         <OpenNow />
