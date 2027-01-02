@@ -45,6 +45,16 @@ How it works: the browser talks to Supabase directly, and the rules in the migra
 
 The tests run our real migration in a local Postgres. Sign-in is a simplified stand-in (`tests/mock`), so try it once against a real project before launch. For `npm run test:e2e`, build with `NEXT_PUBLIC_SUPABASE_URL=http://localhost:3199` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=test`.
 
+## Opportunities (sample listings only)
+
+Students say what they study and what they want, and see internships, scholarships and fellowships that fit. It's **hidden unless** `NEXT_PUBLIC_OPPORTUNITIES=sample`, which shows made-up listings. Never set that on the live site.
+
+- `lib/opportunities.ts` decides who can apply, puts matches in order, and hides unsafe listings: no official page, a website off our trusted list, or a page that asks for money, a BVN or a NIN. It doesn't use age, religion or state of origin.
+- "Checked by Cubbes" means a person approved it at `/team/opportunities`. "Found by AI" means nobody has checked it.
+- Saved deadlines show on Home from two weeks before, and students can add them to their calendar.
+
+Still to do: a database for listings, a team sign-in for the approval page, AI that finds listings and reads CVs, the daily check, and email reminders.
+
 ## What isn't built yet
 
 - **Cubbes AI.** Feedback follows written rules. It finds what is missing, but it can't judge quality. To connect Cubbes AI, call it from a server route and keep `lib/feedback.ts` as the fallback when there is no data.

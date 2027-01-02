@@ -9,7 +9,7 @@ const empty = new URL("../preview/empty.ts", import.meta.url).pathname;
 const shim = new URL("../preview/shims.tsx", import.meta.url).pathname;
 await build({
   entryPoints: ["preview/main.tsx"], bundle: true, minify: true, outfile: `${out}/app.js`, jsx: "automatic", target: "es2022",
-  define: { "process.env.NODE_ENV": '"production"', "process.env.NEXT_PUBLIC_ASSET_BASE": '"."', "process.env.NEXT_PUBLIC_SUPABASE_URL": '""', "process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY": '""', "process.env.NEXT_PUBLIC_GOOGLE_SIGN_IN": '""' }, tsconfig: "tsconfig.json",
+  define: { "process.env.NODE_ENV": '"production"', "process.env.NEXT_PUBLIC_ASSET_BASE": '"."', "process.env.NEXT_PUBLIC_SUPABASE_URL": '""', "process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY": '""', "process.env.NEXT_PUBLIC_GOOGLE_SIGN_IN": '""', "process.env.NEXT_PUBLIC_OPPORTUNITIES": '"sample"' }, tsconfig: "tsconfig.json",
   plugins: [{ name: "next-stand-ins", setup: (b) => { b.onResolve({ filter: /^next\/(link|navigation)$/ }, () => ({ path: shim })); b.onResolve({ filter: /^@supabase\// }, () => ({ path: empty })); } }],
 });
 execFileSync("npx", ["@tailwindcss/cli", "-i", "app/globals.css", "-o", `${out}/tw.css`, "--minify"], { stdio: "inherit" });
@@ -24,5 +24,5 @@ rmSync(`${out}/tw.css`);
 cpSync("public/photos", `${out}/photos`, { recursive: true });
 cpSync("public/logo.png", `${out}/logo.png`);
 writeFileSync(`${out}/index.html`, `<!DOCTYPE html>
-<html lang="en-NG"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cubbes Academy: test version</title><meta name="claude:search" content="A working test version of Cubbes Academy, a free course app for Nigerian students and recent graduates. You take a seven-question Career Check, then the Find Your Path course: five short lessons, two projects, a career card and a certificate. White pages with blue and teal, large type and photos."><style>html{color-scheme:light}</style><link rel="stylesheet" href="app.css"></head>
+<html lang="en-NG"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cubbes Academy: test version</title><meta name="claude:search" content="A working test version of Cubbes Academy, a free course app for Nigerian students and recent graduates. You take a seven-question Career Check, then the Find Your Path course: five short lessons, two projects, a career card and a certificate. An Opportunities section shows sample internships, scholarships and fellowships that fit you. White pages with blue and teal, large type and photos."><style>html{color-scheme:light}</style><link rel="stylesheet" href="app.css"></head>
 <body><div id="app"></div><script src="app.js"></script></body></html>`);

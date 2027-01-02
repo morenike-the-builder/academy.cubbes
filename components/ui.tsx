@@ -11,6 +11,7 @@ const ICONS = {
   home: "M4 10l8-6 8 6v10h-5v-6H9v6H4z", courses: "M4 5h16v11H4zM8 20h8M12 16v4", work: "M4 8h16v11H4zM9 8V5h6v3M4 13h16",
   me: "M8 8a4 4 0 1 0 8 0a4 4 0 1 0-8 0M4 20c1-4 4-6 8-6s7 2 8 6", check: "M5 12l5 5 9-10", right: "M9 5l7 7-7 7", left: "M15 5l-7 7 7 7",
   close: "M6 6l12 12M18 6L6 18", share: "M12 15V4M8 8l4-4 4 4M5 13v7h14v-7", lock: "M6 11h12v9H6zM9 11V8a3 3 0 0 1 6 0v3", plus: "M12 5v14M5 12h14",
+  opp: "M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M15.5 8.5l-2 5-5 2 2-5z", eye: "M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM9 12a3 3 0 1 0 6 0a3 3 0 1 0-6 0", bell: "M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4", out: "M9 5H5v14h14v-4M13 5h6v6M19 5l-9 9",
 };
 export type IconName = keyof typeof ICONS;
 export function Icon({ name, size = 22, weight = 2 }: { name: IconName; size?: number; weight?: number }) {
