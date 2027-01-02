@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
+import { LISTINGS } from "@/content/listings";
+import { CAREERS, LEVELS } from "@/content/careers";
 import { TRUSTED_SAMPLE, sampleListings } from "@/content/sample-listings";
-import { addDays, calendarFile, daysLeft, match, rank, reminders, safety, type Listing } from "@/lib/opportunities";
+import { addDays, calendarFile, daysLeft, match, openNow, rank, reminders, safety, type Listing } from "@/lib/opportunities";
 
 const NOW = "2027-01-01";
 const base: Listing = { id: "x", title: "X", org: "Y", kind: "Internships", places: [], about: "", levels: [], departments: [], skills: [], needs: [], steps: [], url: "https://example.org/x", closes: "2027-01-20", status: "checked", facts: [], course: "intern" };
@@ -56,4 +58,19 @@ it("sample listings are ready to show", () => {
   expect(new Set(s.map((l) => l.id)).size).toBe(s.length);
   for (const l of s) { expect(l.url).toMatch(/^https:\/\/example\.org\//); if (l.status === "checked") expect(l.checkedAt, l.id).toBe(NOW); if (l.status === "found") expect(l.checkedAt).toBeUndefined(); }
   for (const d of ["Accounting", "Microbiology", "Mass Communication", "Law"]) expect(rank(s, { ...ada, department: d, about: { ...about, kinds: [] } }, NOW).matches.length, d).toBeGreaterThanOrEqual(4);
+});
+describe("real listings", () => {
+  it("has a secure official page, a date and plain details for each", () => {
+    expect(new Set(LISTINGS.map((l) => l.id)).size).toBe(LISTINGS.length);
+    for (const l of LISTINGS) {
+      expect(new URL(l.url).protocol, l.id).toBe("https:"); expect(l.closes ?? l.hideAfter, l.id).toMatch(/^2027-\d\d-\d\d$/); expect(l.who, l.id).toBeTruthy();
+      expect(l.status === "checked", `${l.id}: only "checked" has checkedAt`).toBe(!!l.checkedAt);
+      for (const d of l.departments ?? []) expect(Object.keys(CAREERS)).toContain(d);
+      for (const d of l.levels ?? []) expect(LEVELS).toContain(d);
+      expect(safety({ url: l.url, text: l.facts.map((f) => f.quote).join(" ") }, [new URL(l.url).hostname.replace(/^www\./, "")]), l.id).toBeNull();
+    }
+  });
+  it("gives every course something", () => { for (const department of Object.keys(CAREERS)) for (const level of ["200 level", "Graduate or NYSC"]) expect(rank(LISTINGS, { department, level, about: { ...about, kinds: [] } }, "2027-01-02").matches.length, department + level).toBeGreaterThanOrEqual(3); });
+  it("stops showing one with no deadline after its last day", () => { const l = { ...base, closes: undefined, hideAfter: "2027-01-01" }; expect(openNow([l], "2027-01-01")).toHaveLength(1); expect(openNow([l], "2027-01-02")).toHaveLength(0); });
+  it("doesn't tell someone on another course that they fit", () => { const m = match({ ...base, departments: ["Another course"] }, { ...ada, department: "Another course" }, NOW); expect("careful" in m && m.careful[0]).toContain("certain courses"); });
 });

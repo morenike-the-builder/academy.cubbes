@@ -4,21 +4,21 @@ import { careerCheck, shot, sound, tap } from "./helpers";
 async function setUp(p: Page) {
   await careerCheck(p, "Accounting", false);
   await p.goto("/home"); await p.getByRole("link", { name: "Opportunities" }).filter({ visible: true }).click();
-  await p.getByRole("link", { name: "Answer a few questions" }).click(); await p.getByRole("heading", { name: "Tell us about you" }).waitFor();
+  await p.getByRole("link", { name: "Show the ones that fit me" }).click(); await p.getByRole("heading", { name: "Tell us about you" }).waitFor();
   await expect(p.getByRole("button", { name: "See my matches" })).toBeDisabled();
   for (const c of ["Excel", "Internships", "Scholarships", "Fellowships", "Lagos", "Online", "June to August"]) await tap(p, c);
 }
-const ready = async (p: Page) => { await setUp(p); await tap(p, "See my matches"); await p.getByRole("heading", { level: 1, name: /you can apply for/ }).waitFor(); };
+const ready = async (p: Page) => { await setUp(p); await tap(p, "See my matches"); await p.getByRole("heading", { level: 1, name: /that may fit you/ }).waitFor(); };
 
 test("a student finds, saves and prepares for an opportunity", async ({ page: p }, i) => {
   const errors: string[] = []; p.on("pageerror", (e) => errors.push(e.message));
   const S = (n: string) => shot(p, `${i.project.name}-opp-${n}`);
-  await careerCheck(p, "Accounting", false); await p.goto("/opportunities"); await p.getByRole("link", { name: "Answer a few questions" }).waitFor(); await sound(p, "start"); await S("start");
+  await careerCheck(p, "Accounting", false); await p.goto("/opportunities"); await p.getByRole("link", { name: "Show the ones that fit me" }).waitFor(); await sound(p, "start"); await S("start");
   await setUp(p); await p.getByLabel("Another skill").fill("Bookkeeping with Sage"); await p.keyboard.press("Enter"); await sound(p, "about"); await S("about");
-  await tap(p, "See my matches"); await p.getByRole("heading", { level: 1, name: "5 you can apply for" }).waitFor(); await sound(p, "matches"); await S("matches");
-  await expect(p.getByRole("heading", { level: 2 }).first()).toHaveText("Audit internship");
+  await tap(p, "See my matches"); await p.getByRole("heading", { level: 1, name: "5 that may fit you" }).waitFor(); await sound(p, "matches"); await S("matches");
+  await expect(p.getByRole("heading", { level: 3 }).first()).toHaveText("Audit internship");
   await expect(p.getByText("Site internship")).toHaveCount(0); await p.getByRole("button", { name: /We left out/ }).click(); await p.getByText("are for other courses").waitFor();
-  await p.getByRole("checkbox").click(); await p.getByRole("heading", { level: 1, name: "3 you can apply for" }).waitFor(); await expect(p.getByText("Found by AI")).toHaveCount(0); await p.getByRole("checkbox").click();
+  await p.getByRole("checkbox").click(); await p.getByRole("heading", { level: 1, name: "3 that may fit you" }).waitFor(); await expect(p.getByText("Found by AI")).toHaveCount(0); await p.getByRole("checkbox").click();
   await p.getByRole("link", { name: "See Audit internship" }).click(); await p.getByText("They want Accounting students.").waitFor(); await sound(p, "detail"); await S("detail");
   await tap(p, "Save this"); await tap(p, "Saved"); await tap(p, "Save this");
   await p.getByRole("checkbox", { name: "Ask a lecturer for a reference letter" }).click(); await p.getByText("1 of 4").waitFor();
@@ -31,7 +31,7 @@ test("a student finds, saves and prepares for an opportunity", async ({ page: p 
 test("a listing AI found carries warnings, and a report hides it", async ({ page: p }, i) => {
   await ready(p); await p.getByRole("link", { name: "See Part-time trainee" }).click();
   await p.getByText("Nobody on our team has checked this yet.").waitFor(); await p.getByText("AI thinks it closes").filter({ visible: true }).first().waitFor(); await p.getByText("We couldn’t confirm which levels can apply.").waitFor(); await sound(p, "found"); await shot(p, `${i.project.name}-opp-found`);
-  await tap(p, "Something wrong? Tell us"); await tap(p, "Report it"); await p.getByText("Thank you for telling us").waitFor(); await p.getByRole("link", { name: "Back to my matches" }).click();
+  await tap(p, "Something wrong? Tell us"); await tap(p, "Report it"); await p.getByText("Thank you for telling us").waitFor(); await p.getByRole("link", { name: "Back to opportunities" }).click();
   await expect(p.getByText("Part-time trainee")).toHaveCount(0);
 });
 test("the team approves only after five checks", async ({ page: p }, i) => {

@@ -4,17 +4,15 @@ import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 import { useLearner } from "@/lib/store";
 import { useAccount } from "@/lib/account";
-import { OPPORTUNITIES } from "@/lib/listings";
 import { ACCOUNTS } from "@/lib/supabase";
 import { Icon, Logo, cx, type IconName } from "./ui";
 
 const TABS: { href: string; name: string; icon: IconName }[] = [
   { href: "/home", name: "Home", icon: "home" },
   { href: "/courses", name: "Courses", icon: "courses" },
-  ...(OPPORTUNITIES ? [{ href: "/opportunities", name: "Opportunities", icon: "opp" as const }] : []),
+  { href: "/opportunities", name: "Opportunities", icon: "opp" },
   { href: "/work", name: "My work", icon: "work" },
-  // The picture at the top also opens the profile, so the phone menu has room for four.
-  ...(OPPORTUNITIES ? [] : [{ href: "/profile", name: "Profile", icon: "me" as const }]),
+  // The picture at the top opens the profile, because the phone menu has room for four.
 ];
 
 /** Header and menu for the signed-in style pages. */
@@ -29,7 +27,7 @@ export function Shell({ children }: { children: ReactNode }) {
         <div className="wrap flex items-center gap-8 py-2.5">
           <Link href="/" aria-label="Cubbes Academy, front page" className="flex min-h-11 items-center"><Logo h={24} /></Link>
           <nav aria-label="Main" className="hidden gap-1 md:flex">
-            {TABS.filter((t) => t.href !== "/profile").map((t) => (
+            {TABS.map((t) => (
               <Link key={t.href} href={t.href} aria-current={on(t.href) ? "page" : undefined} className={cx("flex min-h-11 items-center rounded-[10px] px-3.5 font-semibold", on(t.href) ? "bg-tint text-ink" : "hover:bg-soft")}>{t.name}</Link>
             ))}
           </nav>
@@ -59,6 +57,7 @@ export function PublicHeader() {
         <nav aria-label="Main" className="hidden gap-7 font-medium md:flex">
           <Link href="/courses" className="flex min-h-11 items-center hover:text-blue">Courses</Link>
           <Link href="/check" className="flex min-h-11 items-center hover:text-blue">Career Check</Link>
+          <Link href="/opportunities" className="flex min-h-11 items-center hover:text-blue">Opportunities</Link>
         </nav>
         {ACCOUNTS && !who ? <Link href="/signin" className="ml-auto flex min-h-11 items-center px-1 font-semibold hover:text-blue">Sign in</Link> : <span className="ml-auto" />}
         <Link href={ready && learner.checked ? "/home" : "/check"} className="flex min-h-11 items-center rounded-[10px] border-2 border-ink px-4 font-semibold hover:bg-soft">{ready && learner.checked ? "My lessons" : "Start"}</Link>

@@ -6,6 +6,7 @@ import { COURSES } from "@/content/course";
 import { useLearner } from "@/lib/store";
 import { PublicHeader } from "../shell";
 import { LinkButton, Logo, Photo } from "../ui";
+import { OpenNow } from "./opportunities";
 
 export function CourseRows() {
   return (
@@ -44,6 +45,7 @@ export function Landing() {
               <p className="text-2xl leading-snug">For Nigerian students and recent graduates who want to find direction, earn, or get work.</p>
               <LinkButton href={back ? "/home" : "/check"} className="w-full md:w-auto">{back ? "Continue your course" : "Take the Career Check"}</LinkButton>
               <Link href="/courses" className="flex min-h-12 items-center font-semibold underline decoration-2 underline-offset-[5px]">See the courses</Link>
+              <Link href="/opportunities" className="-mt-4 flex min-h-12 items-center font-semibold underline decoration-2 underline-offset-[5px]">See internships and scholarships</Link>
             </div>
             <Photo eager name="study.jpg" alt="Two students working together on a laptop" className="h-72 object-[75%_center] md:h-[27rem]" />
             <Photo eager name="friends.jpg" alt="Two young men in traditional caps looking at a phone" className="h-52 object-[50%_30%] md:h-80" />
@@ -73,6 +75,8 @@ export function Landing() {
           <h2 className="mb-12 max-w-4xl text-[2.9rem] leading-none md:text-[4.75rem]">You finish each course with something to show.</h2>
           <CourseRows />
         </section>
+
+        <OpenNow />
 
         <section className="wrap grid items-center gap-10 pb-20 md:grid-cols-[5fr_7fr] md:gap-16 md:pb-28">
           <Photo name="phone.jpg" alt="A young woman in NYSC uniform using her phone" className="h-96 md:h-[34rem]" />

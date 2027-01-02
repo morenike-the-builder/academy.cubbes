@@ -45,12 +45,17 @@ How it works: the browser talks to Supabase directly, and the rules in the migra
 
 The tests run our real migration in a local Postgres. Sign-in is a simplified stand-in (`tests/mock`), so try it once against a real project before launch. For `npm run test:e2e`, build with `NEXT_PUBLIC_SUPABASE_URL=http://localhost:3199` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=test`.
 
-## Opportunities (sample listings only)
+## Opportunities
 
-Students say what they study and what they want, and see internships, scholarships and fellowships that fit. It's **hidden unless** `NEXT_PUBLIC_OPPORTUNITIES=sample`, which shows made-up listings. Never set that on the live site.
+Students see real internships, scholarships, fellowships and first jobs, and the ones that fit their course and level. The listings are in `content/listings.ts`.
+
+**To add or check one:** open the organisation's own page, then edit that file. A new listing starts as "Found by AI". When a person has confirmed the page, set `status: "checked"` and `checkedAt` to that day. Listings disappear after they close, so add new ones every week or two.
+
+Tests use made-up listings (`NEXT_PUBLIC_OPPORTUNITIES=sample`). Never set that on the live site.
 
 - `lib/opportunities.ts` decides who can apply, puts matches in order, and hides unsafe listings: no official page, a website off our trusted list, or a page that asks for money, a BVN or a NIN. It doesn't use age, religion or state of origin.
-- "Checked by Cubbes" means a person approved it at `/team/opportunities`. "Found by AI" means nobody has checked it.
+- "Checked by Cubbes" means a person opened the official page and confirmed it. "Found by AI" means nobody has. The approval page at `/team/opportunities` works with sample listings only.
+- A report hides a listing on that student's device. The team can't see reports yet.
 - Saved deadlines show on Home from two weeks before, and students can add them to their calendar.
 
 Still to do: a database for listings, a team sign-in for the approval page, AI that finds listings and reads CVs, the daily check, and email reminders.

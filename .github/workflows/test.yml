@@ -17,3 +17,8 @@ jobs:
       - run: npm run build
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
+      # The same settings as the live site, with the real opportunities.
+      - run: npm run build
+        env: { NEXT_PUBLIC_OPPORTUNITIES: "" }
+      - run: npm run test:e2e
+        env: { LIVE: "1" }

@@ -13,12 +13,16 @@ export type Listing = {
   id: string; title: string; org: string; kind: Kind;
   /** Where it happens. Empty means anywhere. */
   places: string[]; time?: string; about: string;
+  /** Who can apply, in plain words. */
+  who?: string;
   /** Empty means open to all. Undefined means the page doesn't say. */
   levels?: string[]; departments?: string[];
   skills: string[]; needs: string[]; steps: string[];
   /** A rule we don't match on, such as age. The learner checks it. */
   ownRule?: string;
   url: string; closes?: string;
+  /** For pages that give no deadline: stop showing it after this day. */
+  hideAfter?: string;
   status: Status; checkedAt?: string; hiddenWhy?: string; facts: Fact[];
   /** A course that helps with this one. */
   course: "intern" | "speak" | "path";
@@ -32,19 +36,26 @@ const day = (iso: string) => Date.parse(`${iso}T00:00:00Z`);
 export const addDays = (iso: string, n: number) => new Date(day(iso) + n * DAY).toISOString().slice(0, 10);
 export const daysLeft = (closes: string, today: string) => Math.round((day(closes) - day(today)) / DAY);
 
+export const isOpen = (l: Listing, today: string) => (l.closes ?? l.hideAfter ?? today) >= today;
+const showing = (l: Listing) => l.status === "checked" || l.status === "found";
+/** Everything still open, closing first. For people who haven't answered our questions yet. */
+export const openNow = (listings: Listing[], today: string) => listings.filter((l) => showing(l) && isOpen(l, today)).sort((a, b) => (a.closes ?? "9").localeCompare(b.closes ?? "9") || a.id.localeCompare(b.id));
+
 /** Clear rules first: anything the learner can't apply for is left out, with the reason. Nothing here looks at age, religion or state of origin. */
 export function match(listing: Listing, who: { department?: string; level?: string; about: About }, today: string): Match | LeftOut {
   const { department, level, about } = who;
   const days = listing.closes ? daysLeft(listing.closes, today) : null;
   const out = (why: LeftOut["why"]): LeftOut => ({ listing, why });
-  if (days !== null && days < 0) return out("closed");
+  if (!isOpen(listing, today)) return out("closed");
   if (listing.levels?.length && !(level && listing.levels.includes(level))) return out("level");
   if (listing.departments?.length && !(department && listing.departments.includes(department))) return out("course");
   if (about.kinds.length && !about.kinds.includes(listing.kind)) return out("goal");
 
   const why: string[] = [], careful: string[] = [];
   let score = 0;
-  if (listing.departments?.length) { why.push(`They want ${department} students.`); score += 3; }
+  if (listing.ownRule) careful.push(`Their own rule: ${listing.ownRule}`);
+  if (listing.departments?.length && department === "Another course") careful.push("They want certain courses only. Check that yours is on the list.");
+  else if (listing.departments?.length) { why.push(`They want ${department} students.`); score += 3; }
   else if (listing.departments) why.push("Open to any course.");
   else careful.push("We couldn’t confirm which courses can apply.");
   if (listing.levels?.length) { why.push(level === "Graduate or NYSC" ? "Open to graduates." : `Open to ${level}.`); score += 2; }
@@ -61,7 +72,6 @@ export function match(listing: Listing, who: { department?: string; level?: stri
     else { careful.push(`It runs ${listing.time === "Weekends" ? "on weekends" : listing.time === "After I graduate" ? "after you graduate" : `from ${listing.time}`}. Check that you’re free.`); score -= 1; }
   }
   for (const s of listing.skills) if (about.skills.includes(s)) { why.push(`You have this skill: ${s}.`); score += 1; }
-  if (listing.ownRule) careful.push(`Their own rule: ${listing.ownRule}`);
   if (days === null) careful.push("We couldn’t confirm the deadline.");
   return { listing, days, why, careful, score };
 }
@@ -70,7 +80,7 @@ export function match(listing: Listing, who: { department?: string; level?: stri
 export function rank(listings: Listing[], who: Parameters<typeof match>[1], today: string) {
   const matches: Match[] = [], left: LeftOut[] = [];
   for (const l of listings) {
-    if (l.status !== "checked" && l.status !== "found") continue;
+    if (!showing(l)) continue;
     const m = match(l, who, today);
     if ("score" in m) matches.push(m); else left.push(m);
   }
