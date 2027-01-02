@@ -3,6 +3,7 @@ import AxeBuilder from "@axe-core/playwright";
 
 export const tap = (p: Page, name: string | RegExp, exact = true) => p.getByRole("button", { name, exact }).first().click();
 export async function sound(p: Page, where: string) {
+  await expect(p, `${where} has a title`).toHaveTitle(/\S/); // it can arrive just after the page
   const wide = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
   expect(wide, `${where} scrolls sideways`).toBeLessThanOrEqual(0);
   const r = await new AxeBuilder({ page: p }).withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze();
