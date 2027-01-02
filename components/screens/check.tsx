@@ -107,7 +107,7 @@ export function Result() {
               <div role="group" aria-label="Hours each week" className="mb-4 flex flex-wrap gap-2.5">{HOURS.map((h, i) => <Chip key={h} on={l.hours === i} onClick={() => update({ hours: i })}>{h}</Chip>)}</div>
               <ol aria-live="polite">
                 {planWeeks(l.hours).map((p) => <li key={p.part.id} className="flex gap-4 border-t border-line py-3.5"><span className="w-24 shrink-0 font-semibold text-blue">{p.when}</span><span><strong className="block font-semibold">{p.part.title}</strong><span className="text-base text-body">Project in Find Your Path</span></span></li>)}
-                <li className="flex gap-4 border-t border-line py-3.5"><span className="w-24 shrink-0 font-semibold text-blue">After that</span><span><strong className="block font-semibold">{after.name}</strong><span className="text-base text-body">Opening soon</span></span></li>
+                <li className="flex gap-4 border-t border-line py-3.5"><span className="w-24 shrink-0 font-semibold text-blue">After that</span><span><strong className="block font-semibold">{after.name}</strong><span className="text-base text-body">{after.open ? "Open now" : "Opening soon"}</span></span></li>
               </ol>
             </Panel>
           </div>

@@ -1,6 +1,6 @@
 import type { Box, DayTask, SortTask, Track } from "@/content/types";
 import { BOX_ORDER, LAST_QUESTIONS } from "@/content/course";
-import type { Learner, Task } from "./store";
+import type { Learner, Place, Sent, Task } from "./store";
 
 /**
  * Feedback that follows written rules. It can tell when something is missing.
@@ -76,3 +76,53 @@ export function cardNumbers(list: Task[] = []) {
   const ai = list.filter((t) => t.box === "ai").length;
   return { total, ai, rest: total - ai };
 }
+
+/* ---------- Get Your First Internship ---------- */
+const NUMBER = /\d|\b(one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|twenty|thirty|forty|fifty|hundred|every|daily|weekly|monthly|once|twice)\b/i;
+const VAGUE = /\b(hard[- ]?working|passionate|team player|self[- ]?motivated|dynamic|results[- ]driven|go[- ]getter|fast learner)\b/i;
+/** One line of proof: an action, a size, and no opinions. */
+export function checkProof(text: string) {
+  if (wordCount(text) < 6) return "Say a little more. What did you do, and how did it end?";
+  const vague = text.match(VAGUE);
+  if (vague) return `Take out “${vague[0]}”. Say what you did that shows it.`;
+  if (/^(i was|i am|i'm|i’m|was|responsible|in charge|my duties|duties)\b/i.test(text.trim())) return "Start with what you did, such as “Organised” or “Collected”.";
+  if (!NUMBER.test(text)) return "Add a number. How many people? How often? For how long?";
+  return null;
+}
+/** What they study: what they typed here, or the department from the Career Check. */
+export const studyOf = (l: Pick<Learner, "cv" | "department">) => l.cv.study ?? (l.department && l.department !== "Another course" ? l.department : "");
+export function checkCv(l: Pick<Learner, "name" | "cv" | "intern" | "department" | "level">) {
+  const c = l.cv, out: string[] = [];
+  if (wordCount(l.name) < 2) out.push("Write your first name and surname.");
+  if (c.phone.replace(/\D/g, "").length < 10) out.push("Check your phone number. It looks too short.");
+  if (!/^\S+@\S+\.\S+$/.test(c.email.trim())) out.push("Check your email address.");
+  if (!c.town.trim()) out.push("Say which town or city you’re in.");
+  if (!studyOf(l).trim() || !l.level) out.push("Add your course and your level.");
+  if (!c.school.trim()) out.push("Add your school.");
+  if (!l.intern.work.trim() || !l.intern.from.trim()) out.push("Say what work you want, and when you can start.");
+  const good = l.intern.proofs.filter((p) => p?.trim());
+  if (good.length < 3) out.push("You need three lines about what you’ve done.");
+  else if (good.some((p) => checkProof(p))) out.push("One of your three lines needs work. Look for the note under it.");
+  if (wordCount(c.skills) < 3) out.push("Add two or three skills you could show someone.");
+  return out;
+}
+export function checkPitch(to: string, text: string) {
+  const out: string[] = [], n = wordCount(text), t = text.toLowerCase();
+  if (n < 30) out.push("It’s too short to answer. Say who you are, why this place, and what you’ve done.");
+  if (n > 120) out.push(`It’s ${n} words. Cut it to 120 or fewer, so it fits on a phone.`);
+  // "Clearwell" is enough to count as naming Clearwell Drinks.
+  const names = words(to.toLowerCase().replace(/[^a-z0-9\s]/g, " ")).filter((w) => w.length > 2 && !/^(the|and|ltd|limited|plc|nigeria|company)$/.test(w));
+  if (names.length && !names.some((w) => t.includes(w))) out.push(`Name ${to.trim()}, and say one thing they do.`);
+  const vague = text.match(VAGUE) ?? text.match(/reputable (organi[sz]ation|company|firm)|any available (opportunity|position)|to whom it may concern/i);
+  if (vague) out.push(`Take out “${vague[0]}”. It could go to any company.`);
+  if (!text.includes("?")) out.push("End with one easy question, such as “May I send you my CV?”");
+  return out;
+}
+export const followUp = (on: string) => new Date(Date.parse(`${on}T00:00:00Z`) + 7 * 864e5).toISOString().slice(0, 10);
+export function checkSent(sent: Sent[], now = today()) {
+  const out: string[] = [], full = sent.filter((s) => s.to && s.on);
+  if (new Set(full.map((s) => s.to.trim().toLowerCase())).size < 3) out.push("Send to three different places, and write the date for each one.");
+  if (full.some((s) => s.on > now)) out.push("One date hasn’t come yet. Write the day you really sent it.");
+  return out;
+}
+export const goodPlaces = (p: Place[]) => p.filter((x) => x.name.trim() && x.how.trim()).length;

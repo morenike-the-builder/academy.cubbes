@@ -64,7 +64,7 @@ Still to do: a database for listings, a team sign-in for the approval page, AI t
 
 - **Cubbes AI.** Feedback follows written rules. It finds what is missing, but it can't judge quality. To connect Cubbes AI, call it from a server route and keep `lib/feedback.ts` as the fallback when there is no data.
 - **Certificates that employers can check.** The certificate shows what the learner's own browser saved, so a checkable link needs a check on the server first.
-- **Get and Keep Your First Client, Get Your First Internship and Say It Clearly.** Their pages say "Opening soon".
+- **Get and Keep Your First Client, and Say It Clearly.** Their pages say "Opening soon".
 
 ## Before launch
 

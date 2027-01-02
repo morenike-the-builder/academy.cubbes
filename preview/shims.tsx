@@ -2,7 +2,7 @@
 import { useSyncExternalStore, type ComponentProps } from "react";
 // Addresses become plain names: /learn/1 is #learn-1, and the front page is #start.
 const toHash = (to: string) => `#${to.slice(1).replace("/", "-") || "start"}`;
-const path = () => { const h = location.hash.slice(1); return !h || h === "start" ? "/" : `/${h.replace(/^(learn|project|courses|opportunities|team)-/, "$1/")}`; };
+const path = () => { const h = location.hash.slice(1); return !h || h === "start" ? "/" : `/${h.replace(/^(learn|project|courses|opportunities|team|internship)-/, "$1/")}`; };
 const sub = (f: () => void) => { addEventListener("hashchange", f); return () => removeEventListener("hashchange", f); };
 export const usePathname = () => useSyncExternalStore(sub, path, () => "/");
 const go = (to: string) => { location.hash = toHash(to); };

@@ -32,11 +32,11 @@ export function Frame({ id, steps, done }: Props) {
   if (!ready) return <Loading />;
 
   const track = trackOf(l), need = missingFor(l, id);
-  if (!track) return <Shell><div className="wrap max-w-3xl py-10">{l.checked ? <PickTrack /> : <Panel className="flex flex-col items-start gap-4"><h1 className="text-3xl">Take the Career Check first</h1><p>It tells us which examples to use in your lessons.</p><LinkButton href="/check">Take the Career Check</LinkButton></Panel>}</div></Shell>;
+  if (p.course === "path" && !track) return <Shell><div className="wrap max-w-3xl py-10">{l.checked ? <PickTrack /> : <Panel className="flex flex-col items-start gap-4"><h1 className="text-3xl">Take the Career Check first</h1><p>It tells us which examples to use in your lessons.</p><LinkButton href="/check">Take the Career Check</LinkButton></Panel>}</div></Shell>;
   if (need.length) return <Shell><div className="wrap max-w-3xl py-10"><Panel className="flex flex-col items-start gap-4"><h1 className="text-3xl">{need.length === 1 ? "One thing first" : "A few things first"}</h1><p>“{p.title}” uses what you made in {need.map((n) => `“${n.title}”`).join(", ")}.</p><LinkButton href={need[0].href}>Open “{need[0].title}”</LinkButton></Panel></div></Shell>;
 
   if (over) {
-    const next = nextPart(l);
+    const next = nextPart(l, p.course);
     return (
       <div className="flex min-h-dvh flex-col"><main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 px-5 py-14">
         <span className="flex size-14 items-center justify-center rounded-full bg-teal"><Icon name="check" size={30} weight={3} /></span>
@@ -44,7 +44,7 @@ export function Frame({ id, steps, done }: Props) {
         {done.body}
         <p className="font-semibold">Saved in My work: {p.saved[0].toLowerCase() + p.saved.slice(1)}.</p>
         <div className="flex flex-col gap-3 md:flex-row">
-          {next ? <LinkButton href={next.href}>Next: {next.title}</LinkButton> : <LinkButton href="/certificate">See my certificate</LinkButton>}
+          {next ? <LinkButton href={next.href}>Next: {next.title}</LinkButton> : <LinkButton href={p.course === "path" ? "/certificate" : "/internship/certificate"}>See my certificate</LinkButton>}
           <LinkButton look="line" href="/home">Go home</LinkButton>
         </div>
         <SaveCard guestOnly />
@@ -52,7 +52,7 @@ export function Frame({ id, steps, done }: Props) {
     );
   }
 
-  const all = steps(l, track), i = Math.min(at, all.length - 1), s = all[i];
+  const all = steps(l, track as Track), i = Math.min(at, all.length - 1), s = all[i];
   const go = (to: number) => { moved.current = true; update((x) => ({ step: { ...x.step, [id]: to } })); };
   const next = () => {
     if (s.onNext?.() === false) return;
