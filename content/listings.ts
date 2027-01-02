@@ -14,7 +14,7 @@ const found = (l: Omit<Listing, "status">): Listing => ({ ...l, status: "found" 
 const checked = (checkedAt: string, l: Omit<Listing, "status">): Listing => ({ ...l, status: "checked", checkedAt });
 
 export const LISTINGS: Listing[] = [
-  found({
+  checked("2027-01-02", {
     id: "renaissance-internship-2027", title: "2027 internship programme", org: "Renaissance Africa Energy Company", kind: "Internships", places: ["Port Harcourt"],
     about: "A full-time internship for students doing industrial training (IT or SIWES). Groups start in February, June and September 2027. The form also lets you ask for Lagos, Abuja or Warri.",
     who: "Full-time undergraduates in engineering, geosciences, computing, sciences, social sciences, arts or business.",
@@ -34,7 +34,7 @@ export const LISTINGS: Listing[] = [
     url: "https://www.femibewajifoundation.org/programs/undergraduate", closes: "2027-01-08", course: "speak",
     facts: [{ name: "Closes", value: "2027-01-08", quote: "Application deadline 8 January 2027" }, { name: "Cost", value: "Free", quote: "Applying is completely free" }],
   }),
-  found({
+  checked("2027-01-02", {
     id: "aspire-leaders-2027", title: "Aspire Leaders Program", org: "Aspire Institute", kind: "Fellowships", places: ["Online"],
     about: "Six weeks of free online leadership training, about 3 to 5 hours a week. This group runs from 21 January to 4 March. The certificate is free, and they also sell an optional $5 version.",
     who: "University students and graduates who come from a low-income home, or are the first in their family to go to university.",
@@ -60,7 +60,7 @@ export const LISTINGS: Listing[] = [
     ownRule: "only for people aged 35 or younger on 1 August 2027, who will do 100 hours of community service a year.", url: "https://www.wellsmountaininitiative.org/prospective-scholars/", closes: "2027-03-01", course: "speak",
     facts: [{ name: "Closes", value: "2027-03-01", quote: "March 1, 2027 – The 2027 WMI Scholars Program application deadline" }, { name: "Cost", value: "Free", quote: "NO FEES required to submit a scholarship application" }],
   }),
-  found({
+  checked("2027-01-02", {
     id: "fate-yeip-2027", title: "Youth Entrepreneurship Incubation Programme", org: "FATE Foundation and Citi Foundation", kind: "Fellowships", places: ["Lagos"],
     about: "Six free months of business training and mentoring, from March to August 2027, with a chance to get a grant. Some sessions are online.",
     who: "Young people in Lagos State who have a business or plan to start one.",
