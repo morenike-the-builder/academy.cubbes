@@ -1,19 +1,19 @@
 "use client";
 import { useState } from "react";
-import { OPPORTUNITIES, approve, remove, useListings } from "@/lib/listings";
+import { SAMPLE, approve, remove, useListings } from "@/lib/listings";
 import { niceDate } from "@/lib/progress";
 import { Button, Icon, Logo, Panel, cx } from "../ui";
 
 const nice = (s: string) => s.replace(/\d{4}-\d{2}-\d{2}/g, (d) => niceDate(`${d}T12:00:00`));
 const CHECKS = ["I opened the official page", "The deadline matches", "The rules about who can apply match", "Nobody is asked to pay", "The organisation is real"];
 
-/** For the Cubbes team. It needs a team sign-in before it can hold real listings. */
+/** For the Cubbes team. It works with sample listings only, until there is a team sign-in and a database. */
 export function Review() {
   const all = useListings();
   const [id, setId] = useState<string | null>(null);
   const [ticks, setTicks] = useState<number[]>([]);
   const [msg, setMsg] = useState("");
-  if (!OPPORTUNITIES) return <main className="wrap py-14"><h1 className="display">This page isn’t open yet</h1></main>;
+  if (!SAMPLE) return <main className="wrap py-14"><h1 className="display">This page isn’t open yet</h1></main>;
   const groups = [["New", all.filter((l) => l.status === "waiting")], ["Already shown as “Found by AI”", all.filter((l) => l.status === "found")], ["Hidden until someone looks", all.filter((l) => l.status === "hidden" && l.hiddenWhy !== "Removed by the team.")]] as const;
   const queue = groups.flatMap(([, x]) => x), cur = queue.find((l) => l.id === id) ?? queue[0];
   const done = (f: (id: string) => void, text: string) => { f(cur.id); setId(null); setTicks([]); setMsg(text); };
