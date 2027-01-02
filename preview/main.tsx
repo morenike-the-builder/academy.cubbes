@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { createRoot } from "react-dom/client";
-import { PartScreen, type PartPath } from "@/components/lessons/parts";
+import { InternScreen, PartScreen, type PartPath } from "@/components/lessons/parts";
 import { Check, Result } from "@/components/screens/check";
 import { Course, Courses } from "@/components/screens/courses";
 import { Home } from "@/components/screens/home";
@@ -11,11 +11,12 @@ import { Review } from "@/components/screens/review";
 import { Privacy } from "@/components/screens/privacy";
 import { usePathname } from "./shims";
 
-const SCREENS: Record<string, () => React.ReactNode> = { "/": Landing, "/check": Check, "/result": Result, "/home": Home, "/courses": Courses, "/work": Work, "/certificate": Certificate, "/profile": Profile, "/privacy": Privacy, "/opportunities": Opportunities, "/opportunities/about": AboutMe, "/opportunities/saved": SavedOpportunities, "/team/opportunities": Review };
+const SCREENS: Record<string, () => React.ReactNode> = { "/": Landing, "/check": Check, "/result": Result, "/home": Home, "/courses": Courses, "/work": Work, "/certificate": () => <Certificate />, "/profile": Profile, "/privacy": Privacy, "/opportunities": Opportunities, "/opportunities/about": AboutMe, "/opportunities/saved": SavedOpportunities, "/team/opportunities": Review };
 function App() {
   const p = usePathname();
   useEffect(() => { window.scrollTo(0, 0); }, [p]);
   if (/^\/(learn\/[1-5]|project\/[12])$/.test(p)) return <PartScreen key={p} path={p.slice(1) as PartPath} />;
+  if (p.startsWith("/internship/")) return <InternScreen key={p} part={p.slice(12)} />;
   if (p.startsWith("/courses/")) return <Course slug={p.slice(9)} />;
   if (p.startsWith("/opportunities/") && !SCREENS[p]) return <Opportunity key={p} id={p.slice(15)} />;
   const S = SCREENS[p] ?? Home;

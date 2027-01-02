@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useState } from "react";
-import { PARTS } from "@/content/course";
+import { ALL_PARTS } from "@/content/course";
 import { choose, deleteAccount, signOut, sync, useAccount } from "@/lib/account";
 import { useLearner, type Learner } from "@/lib/store";
 import { ACCOUNTS } from "@/lib/supabase";
@@ -37,7 +37,7 @@ export function AccountPanel() {
   );
 }
 
-const sum = (l: Learner) => { const n = PARTS.filter((p) => l.done[p.id]).length; return `${l.department ?? "No course chosen"}. ${n} of ${PARTS.length} parts finished.`; };
+const sum = (l: Learner) => { const n = ALL_PARTS.filter((p) => l.done[p.id]).length; return `${l.department ?? "No department chosen"}. ${n} ${n === 1 ? "part" : "parts"} finished.`; };
 /** Shown when someone signs in and both places hold work. We never pick for them. */
 export function ChooseWork() {
   const { choice } = useAccount();

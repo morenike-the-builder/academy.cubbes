@@ -1,6 +1,6 @@
 // Offline support: pages are fetched fresh when there is data, and from the phone when there isn't.
-const CACHE = "academy-v5";
-const PAGES = ["/", "/home", "/check", "/courses", "/courses/find-your-path", "/opportunities", "/opportunities/about", "/opportunities/saved", "/work", "/profile", "/certificate", "/privacy", "/learn/1", "/learn/2", "/learn/3", "/learn/4", "/learn/5", "/project/1", "/project/2"];
+const CACHE = "academy-v6";
+const PAGES = ["/", "/home", "/check", "/courses", "/courses/find-your-path", "/opportunities", "/opportunities/about", "/opportunities/saved", "/work", "/profile", "/certificate", "/privacy", "/learn/1", "/learn/2", "/learn/3", "/learn/4", "/learn/5", "/project/1", "/project/2", "/courses/first-internship", "/internship/1", "/internship/2", "/internship/3", "/internship/project-1", "/internship/4", "/internship/5", "/internship/project-2", "/internship/cv", "/internship/certificate"];
 
 // Save each page together with the scripts, styles and fonts it needs.
 async function savePage(cache, url) {

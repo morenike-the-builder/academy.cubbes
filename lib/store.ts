@@ -9,6 +9,9 @@ export type SavedStatus = "Preparing" | "Applied" | "Interview" | "Accepted" | "
 export type Saved = { title: string; org: string; closes?: string; status: SavedStatus; ticks: number[] };
 export type SkillPick = { name: string; how: string; by: string };
 
+export type Place = { name: string; how: string };
+export type Sent = { to: string; on: string };
+
 /** Everything we keep for one learner. Saved on their device until accounts exist. */
 export type Learner = {
   version: 1;
@@ -36,6 +39,13 @@ export type Learner = {
   compare: { ticks: boolean[]; a: string; aSource: string; b: string; bSource: string; first: string; why: string };
   plan: { skills: Partial<Record<Box, SkillPick>>; answers: string[] };
   votes: string[];
+  /** Get Your First Internship. Kept apart so work on one part never overwrites another. */
+  intern: { pick?: number; work: string; from: string; months: string; quiz?: number; proofs: string[]; offers: Record<number, boolean>; cut: number[]; ready: number[] };
+  cv: { phone: string; email: string; town: string; study?: string; school: string; finish: string; skills: string; referee: string };
+  places: Place[];
+  pitch: { to: string; text: string };
+  answers3: string[];
+  sent: Sent[];
   /** What we match opportunities on. Written by the learner. */
   about: { ready: boolean; school: string; kinds: string[]; places: string[]; times: string[]; skills: string[]; story: string };
   saved: Record<string, Saved>;
@@ -50,7 +60,7 @@ export type Learner = {
 export const EMPTY: { [K in keyof Required<Learner>]: Learner[K] } = {
   version: 1, name: "", department: undefined, level: undefined, track: undefined, goal: undefined, aiMissing: undefined, quick: undefined, career: undefined, answers: [], hours: 1, checked: false, done: {}, step: {}, picks: [], because: {}, myTasks: [], aiWrong: [],
   sort: {}, lists: {}, interview: { notes: [], waiting: false, changed: "" }, day: { answers: {}, message: "", shown: false, reflect: [] },
-  compare: { ticks: [], a: "", aSource: "", b: "", bSource: "", first: "", why: "" }, plan: { skills: {}, answers: [] }, votes: [], about: { ready: false, school: "", kinds: [], places: [], times: [], skills: [], story: "" }, saved: {}, reported: [], at: {}, resetAt: 0,
+  compare: { ticks: [], a: "", aSource: "", b: "", bSource: "", first: "", why: "" }, plan: { skills: {}, answers: [] }, votes: [], intern: { work: "", from: "", months: "", proofs: [], offers: {}, cut: [], ready: [] }, cv: { phone: "", email: "", town: "", school: "", finish: "", skills: "", referee: "" }, places: [], pitch: { to: "", text: "" }, answers3: [], sent: [], about: { ready: false, school: "", kinds: [], places: [], times: [], skills: [], story: "" }, saved: {}, reported: [], at: {}, resetAt: 0,
 };
 
 export const KEY = "cubbes-academy";
